@@ -4,7 +4,6 @@ import com.epicode.progettobackendsettimana2.exception.BadRequestException;
 import com.epicode.progettobackendsettimana2.entities.Utente;
 import com.epicode.progettobackendsettimana2.exception.NotFoundException;
 import com.epicode.progettobackendsettimana2.repositories.UtenteRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,8 +12,12 @@ import java.util.UUID;
 @Service
 public class UtenteService {
 
-    @Autowired
-    private UtenteRepository utenteRepository;
+
+    private final UtenteRepository utenteRepository;
+
+    public UtenteService(UtenteRepository utenteRepository) {
+        this.utenteRepository = utenteRepository;
+    }
 
     public Utente save(Utente u) {
         if (utenteRepository.existsByUsername(u.getUsername())) {
